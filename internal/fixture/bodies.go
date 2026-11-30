@@ -44,7 +44,7 @@ func (b *Bodies) Prism(ctx context.Context, poly [][2]float64, y0, y1 float64) (
 	if len(profiles) != 1 {
 		return nil, fmt.Errorf("fixture: polygon gave %d profiles", len(profiles))
 	}
-	body, err := decad.Extrude(ctx, b.Doc, s, profiles[0], decad.Distance{D: units.Millimeters(y1 - y0), Dir: decad.Along})
+	body, err := decad.Extrude(b.Doc, s, profiles[0], decad.Distance{D: units.Millimeters(y1 - y0), Dir: decad.Along}).Do(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -54,7 +54,7 @@ func (b *Bodies) Prism(ctx context.Context, poly [][2]float64, y0, y1 float64) (
 	if err != nil {
 		return nil, err
 	}
-	return decad.Transform(ctx, body, turn)
+	return decad.Transform(body, turn).Do(ctx)
 }
 
 // Box returns the axis-aligned box from lo to hi.
@@ -78,7 +78,7 @@ func (b *Bodies) ObliqueCuboid(ctx context.Context) (*decad.Body, error) {
 	if err != nil {
 		return nil, err
 	}
-	return decad.Transform(ctx, box, rot)
+	return decad.Transform(box, rot).Do(ctx)
 }
 
 // Bracket returns the Γ-shaped bracket of the soup builder Bracket.
@@ -116,7 +116,7 @@ func (b *Bodies) Rod(ctx context.Context) (*decad.Body, error) {
 	if _, err := s.Solve(ctx); err != nil {
 		return nil, err
 	}
-	return decad.Extrude(ctx, b.Doc, s, s.Profiles()[0], decad.Distance{D: units.Millimeters(100), Dir: decad.Along})
+	return decad.Extrude(b.Doc, s, s.Profiles()[0], decad.Distance{D: units.Millimeters(100), Dir: decad.Along}).Do(ctx)
 }
 
 // Nail returns a 30 x 30 x 4 mm flange with an 8 x 8 mm stick rising from its
@@ -134,7 +134,7 @@ func (b *Bodies) Nail(ctx context.Context) (*decad.Body, error) {
 	if err != nil {
 		return nil, err
 	}
-	return decad.Union(ctx, flange, stick)
+	return decad.Union(flange, stick).Do(ctx)
 }
 
 // Slot returns a part with a 3 mm wide slot under a beam, 20 mm deep along

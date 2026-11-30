@@ -319,7 +319,7 @@ func TestPrepareInputErrors(t *testing.T) {
 		require.NoError(t, err)
 		b, err := fb.Box(t.Context(), r3.NewVec(20, 0, 0), r3.NewVec(30, 10, 10))
 		require.NoError(t, err)
-		both, err := decad.Union(t.Context(), a, b)
+		both, err := decad.Union(a, b).Do(t.Context())
 		require.NoError(t, err)
 		_, err = prepare(t, both, mtilt.Options{})
 		fe := requireFailure(t, err, mtilt.ErrUnsupportedInput)

@@ -441,7 +441,7 @@ func (s *session) build(ctx context.Context, id int, plan *support.Plan) (*Resul
 	rep := s.report
 	full := s.full[id]
 
-	model, err := decad.Copy(ctx, s.body, decad.WithCopyPlacement(full))
+	model, err := decad.Copy(s.body).Place(decad.CopyTransform{Transform: full}).Do(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("mtilt: placing the model: %w", err)
 	}
