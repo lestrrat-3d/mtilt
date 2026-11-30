@@ -120,12 +120,11 @@ func sweepAlong(ctx context.Context, w *sketch.World, doc *decad.Document, pts [
 	if err != nil {
 		return nil, fmt.Errorf("support: sweep path: %w", err)
 	}
-	var opts []decad.SweepOption
+	sweep := decad.Sweep(doc, s, s.Profiles()[0], path).SectionScale(scales...)
 	if len(segs) > 1 {
-		opts = append(opts, decad.WithMitredJoins())
+		sweep = sweep.MitredJoins()
 	}
-	opts = append(opts, decad.WithSectionScale(scales...))
-	body, err := decad.Sweep(ctx, doc, s, s.Profiles()[0], path, opts...)
+	body, err := sweep.Do(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("support: sweeping: %w", err)
 	}
@@ -133,7 +132,7 @@ func sweepAlong(ctx context.Context, w *sketch.World, doc *decad.Document, pts [
 	if err != nil {
 		return nil, err
 	}
-	return decad.Transform(ctx, body, mv)
+	return decad.Transform(body, mv).Do(ctx)
 }
 
 // TreeBody builds a tree as one decad body: the trunk swept from the plate to
@@ -156,7 +155,7 @@ func (p Params) TreeBody(ctx context.Context, w *sketch.World, doc *decad.Docume
 		if err != nil {
 			return nil, fmt.Errorf("support: tree member: %w", err)
 		}
-		if trunk, err = decad.Union(ctx, trunk, mb); err != nil {
+		if trunk, err = decad.Union(trunk, mb).Do(ctx); err != nil {
 			return nil, fmt.Errorf("support: joining a member to its trunk: %w", err)
 		}
 		lowestRoot = math.Min(lowestRoot, m.RootZ)
@@ -169,7 +168,7 @@ func (p Params) TreeBody(ctx context.Context, w *sketch.World, doc *decad.Docume
 	if err != nil {
 		return nil, fmt.Errorf("support: trunk bore: %w", err)
 	}
-	if trunk, err = decad.Cut(ctx, trunk, b); err != nil {
+	if trunk, err = decad.Cut(trunk, b).Do(ctx); err != nil {
 		return nil, fmt.Errorf("support: cutting the trunk bore: %w", err)
 	}
 	return trunk, nil

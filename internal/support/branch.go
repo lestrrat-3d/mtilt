@@ -89,7 +89,7 @@ func (p Params) branchBody(ctx context.Context, w *sketch.World, doc *decad.Docu
 	if err != nil {
 		return nil, fmt.Errorf("support: branch path: %w", err)
 	}
-	body, err := decad.Sweep(ctx, doc, s, s.Profiles()[0], path, decad.WithMitredJoins(), decad.WithSectionScale(scales...))
+	body, err := decad.Sweep(doc, s, s.Profiles()[0], path).MitredJoins().SectionScale(scales...).Do(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("support: sweeping branch: %w", err)
 	}
@@ -97,7 +97,7 @@ func (p Params) branchBody(ctx context.Context, w *sketch.World, doc *decad.Docu
 	if err != nil {
 		return nil, err
 	}
-	return decad.Transform(ctx, body, mv)
+	return decad.Transform(body, mv).Do(ctx)
 }
 
 // branchVolume returns a branch's volume as the sum of cone frustums along
