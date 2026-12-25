@@ -1,6 +1,6 @@
 module github.com/lestrrat-3d/mtilt
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/lestrrat-3d/decad v0.0.0-20261130083147-f2b6569b09b7
