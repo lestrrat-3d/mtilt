@@ -1,6 +1,6 @@
 module github.com/lestrrat-3d/mtilt/_gallery
 
-go 1.27.4
+go 1.27.5
 
 replace github.com/lestrrat-3d/mtilt => ..
 
