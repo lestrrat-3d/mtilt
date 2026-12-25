@@ -162,7 +162,7 @@ func (p Params) BladeBody(ctx context.Context, w *sketch.World, doc *decad.Docum
 	if len(profiles) != 1 {
 		return nil, fmt.Errorf("support: blade outline gave %d profiles", len(profiles))
 	}
-	body, err := decad.Extrude(ctx, doc, s, profiles[0], decad.Distance{D: units.Millimeters(bl.LengthMM), Dir: decad.Along})
+	body, err := decad.Extrude(doc, s, profiles[0], decad.Distance{D: units.Millimeters(bl.LengthMM), Dir: decad.Along}).Do(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("support: extruding blade: %w", err)
 	}
@@ -175,7 +175,7 @@ func (p Params) BladeBody(ctx context.Context, w *sketch.World, doc *decad.Docum
 	if err != nil {
 		return nil, err
 	}
-	return decad.Transform(ctx, body, stand)
+	return decad.Transform(body, stand).Do(ctx)
 }
 
 // BladeVolume returns the volume in mm^3 of the body BladeBody builds: the
