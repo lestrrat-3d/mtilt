@@ -35,7 +35,7 @@ func hookPlate(ctx context.Context, w *sketch.World, doc *decad.Document) (*deca
 	if _, err := s.Solve(ctx); err != nil {
 		return nil, err
 	}
-	body, err := decad.Extrude(ctx, doc, s, s.Profiles()[0], decad.Distance{D: units.Millimeters(60), Dir: decad.Along})
+	body, err := decad.Extrude(doc, s, s.Profiles()[0], decad.Distance{D: units.Millimeters(60), Dir: decad.Along}).Do(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -43,7 +43,7 @@ func hookPlate(ctx context.Context, w *sketch.World, doc *decad.Document) (*deca
 	if err != nil {
 		return nil, err
 	}
-	return decad.Transform(ctx, body, stand)
+	return decad.Transform(body, stand).Do(ctx)
 }
 
 func Example_mtilt_prepare() {

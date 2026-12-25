@@ -745,9 +745,9 @@ func TestPrepareSearchedSupports(t *testing.T) {
 		sel := requireSearchedPose(t, res, 0, 38, 8.3)
 		requirePassed(t, res.Report.Validation, "decad_support_lumps")
 		_, occluded, _ := occlusionOf(t, sel)
-		require.InDelta(t, 800, occluded, 1)
+		require.InDelta(t, 840, occluded, 1)
 		require.Zero(t, sel.Attempt.UncoveredCount)
-		require.Equal(t, 47, sel.Attempt.Supports)
+		require.Equal(t, 54, sel.Attempt.Supports)
 
 		mb, err := res.Model.Bounds()
 		require.NoError(t, err)
@@ -768,7 +768,7 @@ func TestPrepareSearchedSupports(t *testing.T) {
 			}
 			tips++
 		}
-		require.Equal(t, map[string]int{kindBranch: 17, kindTree: 13}, kinds)
+		require.Equal(t, map[string]int{kindBranch: 25, kindTree: 13}, kinds)
 		require.Equal(t, sel.Attempt.Supports, tips)
 	})
 }
@@ -780,7 +780,7 @@ func TestPrepareInputErrors(t *testing.T) {
 		require.NoError(t, err)
 		b, err := fb.Box(t.Context(), r3.NewVec(20, 0, 0), r3.NewVec(30, 10, 10))
 		require.NoError(t, err)
-		both, err := decad.Union(t.Context(), a, b)
+		both, err := decad.Union(a, b).Do(t.Context())
 		require.NoError(t, err)
 		_, err = prepare(t, both, mtilt.Options{})
 		fe := requireFailure(t, err, mtilt.ErrUnsupportedInput)

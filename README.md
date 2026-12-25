@@ -49,8 +49,8 @@ ledge past the leg.
 
 The ⊐-shaped housing has its top over its base, so no straight pillar reaches the top's underside. Its mounting
 plate stands 2 mm proud of the back and both sides, and its top reaches 2 mm past the base: on its back, a side or
-its front, a face would hang 2 mm over the bed, too low for any pillar. The search keeps it upright, and 17
-branches and 13 trees stand beside the base and lean in under the top: 47 tips on 30 bodies.
+its front, a face would hang 2 mm over the bed, too low for any pillar. The search keeps it upright, and 25
+branches and 13 trees stand beside the base and lean in under the top: 54 tips on 38 bodies.
 
 ![A C-shaped housing, then gold branches and trees that lean in from beside its base under its top](docs/images/housing.png)
 
@@ -141,4 +141,13 @@ cd _gallery && go run .                # regenerate docs/images
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](LICENSE).
+This software, including its source code, is licensed under the
+[PolyForm Noncommercial License 1.0.0](LICENSE).
+
+Commercial use, including internal business use, requires a separate commercial license from the copyright holder,
+unless the PolyForm Noncommercial License permits it.
+
+Downloading, installing, or copying the software free of charge does not grant permission for commercial use.
+
+To obtain a commercial license, contact the author on Bluesky:
+[@lestrrat.bsky.social](https://bsky.app/profile/lestrrat.bsky.social).
